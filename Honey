@@ -1,0 +1,134 @@
+
+الكود ypwsrry طبقة جديدة تحاكي المثيلة (DNA Methylation). في الواقع البيولوجي، إعادة برمجة الخلايا تتطلب إزالة المثيلة من جينات التجديد (لتنشيطها) وإضافة المثيلة إلى جينات الهوية (لإسكاتها).
+
+هذا الكود يحاكي هذه العملية الإبجينية المعقدة.
+
+---
+
+🐍 كود محاكاة الببتيد السباعي مع المثيلة (Python)
+
+```python
+import time
+import random
+
+class AxolotlCell:
+    """تمثيل خلية في طرف سمندل الأكسولوتل"""
+    def __init__(self):
+        self.cell_type = "Differentiated Cell"
+        self.state = "Resting"                
+       
+        # الجينات وحالة المثيلة الخاصة بها (0 = غير ممثيل/مفتوح، 100 = ممثيل/مغلق)
+        self.genes = {
+            "Sox2":  {"active": False, "methylation": 90}, # جين التجديد: ممثيل (مغلق)
+            "Hand2": {"active": False, "methylation": 85}, # جين الموقع: ممثيل (مغلق)
+            "Msx2":  {"active": False, "methylation": 95}, # جين البرعم: ممثيل (مغلق)
+            "MyoD":  {"active": True,  "methylation": 10}  # جين العضلات (هوية): غير ممثيل (نشط)
+        }
+        self.regeneration_progress = 0
+
+    def display_status(self):
+        print(f"\n--- حالة الخلية (إبجينية) ---")
+        print(f"النوع: {self.cell_type} | الحالة: {self.state}")
+        print(f"تقدم التجديد: {self.regeneration_progress}%")
+        for gene, data in self.genes.items():
+            status = "🟢 نشط" if data["active"] else "🔴 مغلق"
+            # رسم بسيط لنسبة المثيلة
+            methyl_bar = "█" * (data["methylation"] // 10) + "░" * (10 - (data["methylation"] // 10))
+            print(f"  - {gene}: {status} | مثيلة: {methyl_bar} ({data['methylation']}%)")
+        print(f"------------------------------\n")
+
+class YPWSRRYPeptide:
+    """تمثيل الببتيد السباعي (محاكاة لآلية إزالة المثيلة)"""
+    def __init__(self):
+        self.name = "YPWSRRY"
+        self.is_active = False
+        self.target_cell = None
+
+    def bind_to_cell(self, cell):
+        print(f"\n🧬 الببتيد {self.name} يقترب من الخلية...")
+        time.sleep(1)
+        if random.random() > 0.3:
+            self.is_active = True
+            self.target_cell = cell
+            print(f"✅ الببتيد ارتبط بالخلية بنجاح!")
+            return True
+        else:
+            print(f"❌ الببتيد فشل في الارتباط (إعاقة فراغية أو شحنة غير مناسبة).")
+            return False
+
+    def demethylate_genes(self):
+        """محاكاة إزالة المثيلة من جينات التجديد وإضافة المثيلة لجينات الهوية"""
+        if not self.is_active or not self.target_cell: return
+
+        cell = self.target_cell
+        print(f"\n⚡ الببتيد {self.name} يدخل النواة ويؤثر على إنزيمات المثيلة...")
+        time.sleep(1)
+       
+        # 1. إزالة المثيلة من جينات التجديد (إزالة 'اللاصق' لفتح الجينات)
+        print(f"🔓 إزالة المثيلة (Demethylation) لفتح جينات التجديد:")
+        for gene in ["Sox2", "Hand2", "Msx2"]:
+            if cell.genes[gene]["methylation"] > 0:
+                cell.genes[gene]["methylation"] -= 50 # إزالة 50% من المثيلة
+                if cell.genes[gene]["methylation"] < 0: cell.genes[gene]["methylation"] = 0
+                cell.genes[gene]["active"] = True
+                print(f"   🧬 جين {gene}: انخفضت المثيلة إلى {cell.genes[gene]['methylation']}% -> تم الفتح!")
+                time.sleep(0.5)
+
+        # 2. إضافة المثيلة لجين الهوية (وضع 'لاصق' لإغلاق الجين)
+        print(f"\n🔒 إضافة المثيلة (Methylation) لإغلاق جينات الهوية الأصلية:")
+        gene = "MyoD"
+        cell.genes[gene]["methylation"] += 60 # إضافة مثيلة
+        if cell.genes[gene]["methylation"] > 100: cell.genes[gene]["methylation"] = 100
+        cell.genes[gene]["active"] = False
+        print(f"   🧬 جين {gene}: ارتفعت المثيلة إلى {cell.genes[gene]['methylation']}% -> تم الإغلاق!")
+       
+        cell.cell_type = "Progenitor Cell (Blastema)"
+        cell.state = "Epigenetically Reprogrammed"
+
+    def complete_regeneration(self):
+        if not self.is_active or not self.target_cell: return
+        cell = self.target_cell
+        print(f"\n🌱 الخلايا تتكاثر وتتمايز لتكوين الطرف الجديد...")
+        for progress in range(0, 101, 25):
+            cell.regeneration_progress = progress
+            print(f"   تقدم التجديد: {progress}%")
+            time.sleep(0.8)
+        cell.state = "Fully Regenerated"
+        cell.cell_type = "New Limb Tissue"
+        print(f"\n🎉 اكتمل التجديد!")
+
+# --- تشغيل المحاكاة ---
+def run_simulation():
+    print("🚀 بدء محاكاة إعادة البرمجة الإبجينية بواسطة الببتيد YPWSRRY 🚀")
+   
+    cell = AxolotlCell()
+    peptide = YPWSRRYPeptide()
+   
+    print("[قبل العلاج: الجينات مغلقة بالمثيلة]")
+    cell.display_status()
+   
+    if peptide.bind_to_cell(cell):
+        peptide.demethylate_genes()
+        print("\n[بعد التأثير الإبجيني]")
+        cell.display_status()
+        peptide.complete_regeneration()
+    else:
+        print("\n🛑 المحاكاة توقفت.")
+
+if __name__ == "__main__":
+    run_simulation()
+```
+
+---
+
+🧠 ما الذي أضافه هذا التحديث؟ (شرح مبسط)
+
+1. تمثيل المثيلة: أضفنا لكل جين نسبة مثيلة methylation (من 0 إلى 100).
+   · المثيلة العالية (90%): الجين مغلق (مثل جينات التجديد قبل الإصابة).
+   · المثيلة المنخفضة (10%): الجين مفتوح ونشط (مثل جين العضلات).
+2. آلية الببتيد الجديدة (demethylate_genes):
+   · يقوم الببتيد بـ إزالة المثيلة (Demethylation) من جينات التجديد (Sox2, Hand2, Msx2)، مما يفتحها ويجعلها نشطة.
+   · يقوم في نفس الوقت بـ إضافة المثيلة (Methylation) لجين الهوية (MyoD)، مما يغلقه (لأن الخلية لم تعد بحاجة لأن تكون خلية عضلية).
+3. العرض البصري (Bar Chart): في دالة display_status، أضفنا رسماً بسيطاً بالأحرف (█ و ░) ليوضح لك نسبة المثيلة لكل جين قبل وبعد تأثير الببتيد.
+
+هذا الكود يوضح الفكرة الإبجينية التي ناقشناها: الببتيد لا يغير الجينات مباشرة، بل يغير "حالة" الجينات عبر التأثير على مثيلة الحمض النووي. 
